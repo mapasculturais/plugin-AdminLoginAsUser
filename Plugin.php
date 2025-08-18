@@ -126,6 +126,12 @@ class Plugin extends MapasCulturaisPlugin {
     
             $finish($as_user_id, $as_agent_id);
         });
+
+        $app->hook('auth.logout:after', function () {
+            if (isset($_SESSION['auth.asUserId'])) {
+                unset($_SESSION['auth.asUserId']);
+            }
+        });
     }
 
     function register() {}
