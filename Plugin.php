@@ -37,6 +37,11 @@ class Plugin extends MapasCulturaisPlugin {
                 $this->part('admin-login-as-user--link');
         });
 
+        // adiciona o botão "logar" no agente principal da aba Agentes (gestão de usuários)
+        $app->hook('component(user-management--ownership-tabs).entity-actions-left:end', function () {
+            $this->part('admin-login-as-user--ownership-agent');
+        });
+
         // substitui o $app->user pelo o usuário selecionado
         $app->hook('App.get(user)', function(&$current_user) use($app) {
             if($current_user->is('admin') && isset($_SESSION['auth.asUserId'])) {
