@@ -17,6 +17,6 @@ $user_identifier = $app->user->profile->name ?: $app->user->email;
         <?= i::__('Voltar como administrador')?>
     </mc-link>
     <mc-alert type="warning" class="logged-as-user">
-        <?= i::__('<strong>Atenção</strong>: Você está acessando o sistema como o usuário ') . "<code>#{$app->user->id}</code> (<strong>{$user_identifier}</strong>)" ?>
+        <?= i::__('<strong>Atenção</strong>: Você está <strong>somente visualizando</strong> o sistema como o usuário ') . "<code>#{$app->user->id}</code> (<strong>{$user_identifier}</strong>). " . i::__("Nenhuma ação (inscrição, avaliação, edição, envio) pode ser realizada neste modo.") ?>
     </mc-alert>
 </div>
